@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = savedTheme ?? "dark";
+    } catch (e) {
+      document.querySelector('meta[name="color-scheme"]').content = "dark";
+    }
+  </script>
+  <title>NetPulse ITAM | Ajan-Bağımsız Ağ Keşif ve BT Varlık Yönetimi</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9' opacity='.35'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <a href="#page-heading" class="skip-link visually-hidden">Ana içeriğe atla</a>
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell">
+    <!-- Sol Kenar Çubuğu / Navigasyon -->
+    <aside class="sidebar" aria-label="Uygulama kenar çubuğu">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" opacity="0.35"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NetPulse ITAM</span>
+          <span class="brand-sub">Enterprise Discovery</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Birincil">
+        <button type="button" class="nav-btn is-active" data-view="dashboard" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+          </svg>
+          <span>Ana Panel</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="inventory">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="4" width="20" height="6" rx="1.5"></rect>
+            <rect x="2" y="14" width="20" height="6" rx="1.5"></rect>
+            <circle cx="6" cy="7" r="1"></circle>
+            <circle cx="6" cy="17" r="1"></circle>
+          </svg>
+          <span>Varlık Envanteri</span>
+          <span class="nav-badge" id="nav-asset-count">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="ad">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="9" y="2" width="6" height="4" rx="1"></rect>
+            <rect x="2" y="16" width="6" height="4" rx="1"></rect>
+            <rect x="9" y="16" width="6" height="4" rx="1"></rect>
+            <rect x="16" y="16" width="6" height="4" rx="1"></rect>
+            <path d="M12 6v5M5 16v-5h14v5M12 11v5"></path>
+          </svg>
+          <span>AD &amp; OU Dizini</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="changes">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <polyline points="3 3 3 8 8 8"></polyline>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+          <span>Değişiklik Takibi</span>
+          <span class="nav-badge" id="nav-changes-count">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="sam">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span>Lisans &amp; SAM</span>
+          <span class="nav-badge" id="nav-sam-count">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="scanner">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2a10 10 0 1 0 10 10"></path>
+            <path d="M12 12l6.5-6.5"></path>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+          <span>Tarama Merkezi</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="credentials">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Kimlik Kasası</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="security-pill">
+          <span class="status-dot is-online" aria-hidden="true"></span>
+          <span>Fernet AES-128 Aktif</span>
+        </div>
+        <button type="button" id="open-settings-btn" class="btn btn-ghost btn-sm btn-block">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.1H21a2 2 0 1 1 0 4h-.09c-.65.08-1.16.5-1.51 1.1z"></path>
+          </svg>
+          <span>Görünüm ve Ayarlar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Ana İçerik Alanı -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <h1 id="page-heading" tabindex="-1">Ana Panel</h1>
+          <p id="page-subtitle" class="topbar-subtitle">Yerel ağ (LAN/VLAN) gerçek zamanlı cihaz keşfi ve envanter özeti</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="btn-seed-demo" class="btn btn-secondary">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+            <span>Simülasyon Verisi Yükle</span>
+          </button>
+          <button type="button" id="btn-topbar-import" class="btn btn-secondary">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Veri İçe Aktar</span>
+          </button>
+          <button type="button" id="btn-quick-scan" class="btn btn-primary">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>Yeni Tarama Başlat</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- GÖRÜNÜM 1: ANA PANEL (DASHBOARD) -->
+        <section id="view-dashboard" class="view-section">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Toplam Varlık</span>
+                <span class="kpi-icon is-sky" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-total">0</div>
+              <div class="kpi-meta" id="kpi-audited-meta">0 denetlenmiş varlık</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Aktif (Çevrimiçi)</span>
+                <span class="kpi-icon is-emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </span>
+              </div>
+              <div class="kpi-value text-emerald" id="kpi-online">0</div>
+              <div class="kpi-meta">ICMP / ARP / TCP erişilebilir</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Pasif (Çevrimdışı)</span>
+                <span class="kpi-icon is-rose" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                </span>
+              </div>
+              <div class="kpi-value text-rose" id="kpi-offline">0</div>
+              <div class="kpi-meta">Son taramada ulaşılamadı</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Kurulu Yazılım Kaydı</span>
+                <span class="kpi-icon is-indigo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-software">0</div>
+              <div class="kpi-meta" id="kpi-alerts-meta">0 okunmamış uyarı</div>
+            </article>
+          </div>
+
+          <!-- Kurumsal Sağlık & Uyumluluk Şeridi -->
+          <div class="compliance-strip">
+            <button type="button" class="strip-pill" data-goto="changes">
+              <span class="status-badge is-offline"><span aria-hidden="true">▲</span> Kritik Değişim</span>
+              <strong class="mono" id="dash-critical-changes">0</strong>
+            </button>
+            <button type="button" class="strip-pill" data-goto="sam">
+              <span class="status-badge is-warn"><span aria-hidden="true">!</span> Lisans Aşımı</span>
+              <strong class="mono" id="dash-over-licensed">0</strong>
+            </button>
+            <button type="button" class="strip-pill" data-goto="sam">
+              <span class="status-badge is-offline"><span aria-hidden="true">⛔</span> Yasaklı Yazılım</span>
+              <strong class="mono" id="dash-blacklist-hits">0</strong>
+            </button>
+            <button type="button" class="strip-pill" data-goto="ad">
+              <span class="status-badge is-info"><span aria-hidden="true">❖</span> AD OU Düğümü</span>
+              <strong class="mono" id="dash-ad-ous">0</strong>
+            </button>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>İşletim Sistemi Dağılımı</h2>
+                <span class="panel-badge">Canlı Envanter</span>
+              </div>
+              <figure class="chart-figure" id="os-chart-container"></figure>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>Cihaz Tipi ve Üretici Analizi</h2>
+                <span class="panel-badge">Otomatik Sınıflandırma</span>
+              </div>
+              <figure class="chart-figure" id="type-chart-container"></figure>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>Son Keşif ve Durum Uyarıları</h2>
+                <span class="panel-badge" id="alert-counter-badge">0 Aktif</span>
+              </div>
+              <ul class="alert-list" id="dashboard-alerts-list">
+                <li class="empty-state">Henüz keşif uyarısı kaydedilmedi.</li>
+              </ul>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>Son Tarama Geçmişi</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="scanner">Tarama Merkezine Git</button>
+              </div>
+              <div id="dashboard-recent-scans" class="recent-scans-list">
+                <p class="empty-state">Henüz tarama başlatılmadı.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- GÖRÜNÜM 2: VARLIK ENVANTERİ -->
+        <section id="view-inventory" class="view-section" hidden>
+          <div class="panel-card">
+            <div id="inv-ou-filter-bar" class="ou-filter-banner" hidden>
+              <span>Active Directory OU Filtresi: <strong id="inv-ou-filter-label" class="mono">-</strong></span>
+              <button type="button" id="btn-clear-ou-filter" class="btn btn-secondary btn-sm">OU Filtresini Temizle</button>
+            </div>
+
+            <div class="toolbar">
+              <search class="filter-group" aria-label="Envanter arama ve filtreleme">
+                <div class="input-with-label">
+                  <label for="inv-search" class="sr-label">Varlık Ara</label>
+                  <input
+                    type="search"
+                    id="inv-search"
+                    class="form-control"
+                    placeholder="IP, hostname, kullanıcı, seri no..."
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                  >
+                </div>
+
+                <div class="input-with-label">
+                  <label for="inv-status" class="sr-label">Durum</label>
+                  <select id="inv-status" class="form-control">
+                    <option value="all">Tüm Durumlar</option>
+                    <option value="online">Çevrimiçi (Online)</option>
+                    <option value="offline">Çevrimdışı (Offline)</option>
+                  </select>
+                </div>
+
+                <div class="input-with-label">
+                  <label for="inv-type" class="sr-label">Cihaz Tipi</label>
+                  <select id="inv-type" class="form-control">
+                    <option value="all">Tüm Cihaz Tipleri</option>
+                    <option value="windows_server">Windows Server</option>
+                    <option value="windows_pc">Windows PC</option>
+                    <option value="linux_server">Linux Server</option>
+                    <option value="macos">macOS</option>
+                    <option value="Switch / Router / Firewall">Switch / Router / Firewall</option>
+                    <option value="printer">Yazıcı / MFP</option>
+                    <option value="storage">NAS / Depolama</option>
+                    <option value="unknown">Bilinmeyen</option>
+                  </select>
+                </div>
+              </search>
+
+              <div class="export-group">
+                <button type="button" id="btn-reclassify" class="btn btn-secondary btn-sm" title="Ağ cihazlarını (Switch/Router/Firewall) yeniden tespit et">Ağ Cihazlarını Yeniden Sınıflandır</button>
+                <button type="button" id="btn-delete-selected" class="btn btn-danger btn-sm" style="display: none;">Seçilenleri Sil (0)</button>
+                <button type="button" id="btn-open-import" class="btn btn-secondary btn-sm">Veri İçe Aktar</button>
+                <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm">CSV İndir</button>
+                <button type="button" id="btn-export-xlsx" class="btn btn-primary btn-sm">Excel (.xlsx) İndir</button>
+                <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm">JSON Yedek</button>
+                <button type="button" id="btn-export-db" class="btn btn-secondary btn-sm">.db Yedek</button>
+              </div>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="inventory-table-caption" class="table-wrapper">
+              <table id="assets-table" class="data-table">
+                <caption id="inventory-table-caption" class="visually-hidden">Keşfedilen Ağ ve BT Varlıkları Listesi</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-checkbox"><input type="checkbox" id="th-select-all" aria-label="Tüm varlıkları seç"></th>
+                    <th scope="col">Varlık / IP</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col">Tip</th>
+                    <th scope="col">İşletim Sistemi</th>
+                    <th scope="col">Üretici &amp; MAC</th>
+                    <th scope="col">Donanım &amp; Oturum</th>
+                    <th scope="col">Açık Portlar</th>
+                    <th scope="col">Son Tarama</th>
+                    <th scope="col">İşlem</th>
+                  </tr>
+                </thead>
+                <tbody id="assets-tbody">
+                  <tr>
+                    <td colspan="10" class="empty-cell">Varlık listesi yükleniyor...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- GÖRÜNÜM 3: ACTIVE DIRECTORY (LDAP) & OU DİZİNİ -->
+        <section id="view-ad" class="view-section" hidden>
+          <article class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>Active Directory Domain Controller Bağlantıları (LDAP / LDAPS)</h2>
+                <p class="panel-subtext">Domain Controller kimlik bilgileri cryptography.fernet ile şifrelenir; aktif bilgisayarlar ve OU ağacı otomatik senkronize edilir.</p>
+              </div>
+              <button type="button" id="btn-add-ad-domain" class="btn btn-primary btn-sm">+ AD Domain Bağla</button>
+            </div>
+            <div id="ad-domains-list" class="ad-domains-grid">
+              <p class="empty-state">Henüz Active Directory domain yapılandırılmadı.</p>
+            </div>
+          </article>
+
+          <div class="dashboard-grid">
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>Organizasyonel Birim (OU) Ağacı</h2>
+                <span class="panel-badge" id="ad-ou-count-badge">0 OU</span>
+              </div>
+              <ul id="ad-ou-tree" class="ou-tree-list">
+                <li class="empty-state">Senkronize edilmiş AD OU kaydı yok.</li>
+              </ul>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2>Tarama Kuyruğu (scan_queue)</h2>
+                  <p class="panel-subtext">AD'den keşfedilen cihazlar otomatik denetim kuyruğuna eklenir.</p>
+                </div>
+                <button type="button" id="btn-process-ad-queue" class="btn btn-secondary btn-sm">Bekleyenleri Tara</button>
+              </div>
+              <div tabindex="0" role="region" aria-labelledby="ad-queue-caption" class="table-wrapper">
+                <table id="ad-queue-table" class="data-table">
+                  <caption id="ad-queue-caption" class="visually-hidden">Active Directory Otomatik Tarama Kuyruğu</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Hedef Cihaz</th>
+                      <th scope="col">IP Adresi</th>
+                      <th scope="col">Öncelik</th>
+                      <th scope="col">Durum</th>
+                      <th scope="col">Zaman / Not</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ad-queue-tbody">
+                    <tr><td colspan="5" class="empty-cell">Kuyruk yükleniyor...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- GÖRÜNÜM 4: DEĞİŞİKLİK & SNAPSHOT TAKİP MOTORU -->
+        <section id="view-changes" class="view-section" hidden>
+          <div class="panel-card">
+            <div class="toolbar">
+              <search class="filter-group" aria-label="Değişiklik kaydı filtreleme">
+                <div class="input-with-label">
+                  <label for="chg-severity" class="sr-label">Önem Derecesi</label>
+                  <select id="chg-severity" class="form-control">
+                    <option value="all">Tüm Önem Düzeyleri</option>
+                    <option value="CRITICAL">Kritik (CRITICAL)</option>
+                    <option value="WARNING">Uyarı (WARNING)</option>
+                    <option value="INFO">Bilgi (INFO)</option>
+                  </select>
+                </div>
+
+                <div class="input-with-label">
+                  <label for="chg-type" class="sr-label">Değişiklik Tipi</label>
+                  <select id="chg-type" class="form-control">
+                    <option value="all">Tümü (ADDED/REMOVED/MODIFIED)</option>
+                    <option value="ADDED">Eklendi (ADDED)</option>
+                    <option value="REMOVED">Kaldırıldı (REMOVED)</option>
+                    <option value="MODIFIED">Değiştirildi (MODIFIED)</option>
+                  </select>
+                </div>
+
+                <div class="input-with-label">
+                  <label for="chg-category" class="sr-label">Kategori</label>
+                  <select id="chg-category" class="form-control">
+                    <option value="all">Tüm Kategoriler</option>
+                    <option value="hardware">Donanım</option>
+                    <option value="software">Yazılım</option>
+                    <option value="security">Güvenlik &amp; AV</option>
+                    <option value="network">Ağ / IP / MAC</option>
+                    <option value="system">Sistem &amp; OS</option>
+                  </select>
+                </div>
+              </search>
+
+              <div class="export-group">
+                <button type="button" id="btn-ack-all-changes" class="btn btn-secondary btn-sm">Tümünü Onayla</button>
+              </div>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="changes-table-caption" class="table-wrapper">
+              <table id="changes-table" class="data-table">
+                <caption id="changes-table-caption" class="visually-hidden">Anlık Görüntü (Snapshot) Fark ve Değişiklik Kayıtları</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Cihaz</th>
+                    <th scope="col">Önem</th>
+                    <th scope="col">Tür</th>
+                    <th scope="col">Kategori</th>
+                    <th scope="col">Tespit Edilen Fark</th>
+                    <th scope="col">Eski -&gt; Yeni</th>
+                    <th scope="col">Tarih</th>
+                    <th scope="col">İşlem</th>
+                  </tr>
+                </thead>
+                <tbody id="changes-tbody">
+                  <tr><td colspan="8" class="empty-cell">Değişiklik kayıtları yükleniyor...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- GÖRÜNÜM 5: SAM & LİSANS UYUMLULUK MERKEZİ -->
+        <section id="view-sam" class="view-section" hidden>
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Yazılım Kataloğu</span>
+              </div>
+              <div class="kpi-value" id="sam-kpi-catalog">0</div>
+              <div class="kpi-meta" id="sam-kpi-spend">Toplam Lisans Maliyeti: 0 TRY</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Lisans Aşımı (OVER_LICENSED)</span>
+              </div>
+              <div class="kpi-value text-rose" id="sam-kpi-over">0</div>
+              <div class="kpi-meta">Kurulu adet &gt; Satın alınan koltuk</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Yasaklı Yazılım (BLACKLIST)</span>
+              </div>
+              <div class="kpi-value text-rose" id="sam-kpi-blacklist">0</div>
+              <div class="kpi-meta">İhlal tespit edilen cihaz sayısı</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Zorunlu Yazılım Eksiği</span>
+              </div>
+              <div class="kpi-value" id="sam-kpi-mandatory">0</div>
+              <div class="kpi-meta">MANDATORY ajanı eksik uç nokta</div>
+            </article>
+          </div>
+
+          <!-- Uyumluluk İhlal Raporları (Native <details> Accordion) -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Uyumluluk &amp; Politika İhlal Raporları</h2>
+              <button type="button" id="btn-sync-sam" class="btn btn-secondary btn-sm">Kataloğu Yeniden Hesapla</button>
+            </div>
+            <div class="accordion">
+              <details open>
+                <summary>Yasaklı Yazılım (BLACKLIST) Tespit Edilen Cihazlar (<span id="sam-bl-cnt">0</span>)</summary>
+                <div class="accordion-body" id="sam-blacklist-report">
+                  <p class="empty-state">Yasaklı yazılım tespit edilmedi.</p>
+                </div>
+              </details>
+              <details open>
+                <summary>Zorunlu Yazılım (MANDATORY) Eksik Cihazlar (<span id="sam-mand-cnt">0</span>)</summary>
+                <div class="accordion-body" id="sam-mandatory-report">
+                  <p class="empty-state">Tüm uç noktalarda zorunlu yazılımlar kurulu.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Lisans Havuzu -->
+          <article class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>Kurumsal Lisans Havuzu (Software Licenses)</h2>
+                <p class="panel-subtext">OEM, Volume ve Subscription lisansları otomatik kurulu cihaz sayılarıyla karşılaştırılır.</p>
+              </div>
+              <button type="button" id="btn-add-license" class="btn btn-primary btn-sm">+ Lisans Ekle</button>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="sam-licenses-caption" class="table-wrapper">
+              <table id="sam-licenses-table" class="data-table">
+                <caption id="sam-licenses-caption" class="visually-hidden">Tanımlı Yazılım Lisansları ve Uyumluluk Durumları</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Yazılım / Desen</th>
+                    <th scope="col">Tip</th>
+                    <th scope="col">Satın Alınan</th>
+                    <th scope="col">Kurulu</th>
+                    <th scope="col">Kalan</th>
+                    <th scope="col">Uyumluluk</th>
+                    <th scope="col">Maliyet &amp; Bitiş</th>
+                    <th scope="col">İşlem</th>
+                  </tr>
+                </thead>
+                <tbody id="sam-licenses-tbody">
+                  <tr><td colspan="8" class="empty-cell">Lisans havuzu yükleniyor...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Merkezi Yazılım Kataloğu -->
+          <article class="panel-card">
+            <div class="toolbar">
+              <search class="filter-group" aria-label="Yazılım kataloğu arama">
+                <div class="input-with-label">
+                  <label for="sam-search" class="sr-label">Yazılım Ara</label>
+                  <input type="search" id="sam-search" class="form-control" placeholder="Yazılım adı, sürüm veya yayıncı..." spellcheck="false">
+                </div>
+                <div class="input-with-label">
+                  <label for="sam-class-filter" class="sr-label">Politika Sınıfı</label>
+                  <select id="sam-class-filter" class="form-control">
+                    <option value="all">Tüm Sınıflar</option>
+                    <option value="MANDATORY">Zorunlu (MANDATORY)</option>
+                    <option value="BLACKLIST">Yasaklı (BLACKLIST)</option>
+                    <option value="WHITELIST">İzinli (WHITELIST)</option>
+                    <option value="UNCLASSIFIED">Sınıflandırılmamış</option>
+                  </select>
+                </div>
+              </search>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="sam-catalog-caption" class="table-wrapper">
+              <table id="sam-catalog-table" class="data-table">
+                <caption id="sam-catalog-caption" class="visually-hidden">Tekilleştirilmiş Merkezi Yazılım Kataloğu</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Yazılım Adı</th>
+                    <th scope="col">Sürüm</th>
+                    <th scope="col">Yayıncı</th>
+                    <th scope="col">Kategori</th>
+                    <th scope="col">Kurulu Cihaz</th>
+                    <th scope="col">Sınıflandırma Politikası</th>
+                  </tr>
+                </thead>
+                <tbody id="sam-catalog-tbody">
+                  <tr><td colspan="6" class="empty-cell">Yazılım kataloğu yükleniyor...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- GÖRÜNÜM 6: TARAMA MERKEZİ (SCANNER HUB) -->
+        <section id="view-scanner" class="view-section" hidden>
+          <div class="scanner-grid">
+            <article class="panel-card">
+              <div class="panel-header">
+                <h2>Tarama Görevleri</h2>
+                <button type="button" id="btn-scanner-new" class="btn btn-primary btn-sm">+ Yeni Tarama</button>
+              </div>
+              <div id="scan-jobs-list" class="scan-jobs-stack">
+                <p class="empty-state">Tarama görevi bulunmuyor.</p>
+              </div>
+            </article>
+
+            <article class="panel-card console-card">
+              <div class="panel-header">
+                <div>
+                  <h2 id="console-job-title">Canlı Tarama Konsolu</h2>
+                  <p class="panel-subtext" id="console-job-meta">Canlı akışı izlemek için soldan bir tarama seçin veya yeni tarama başlatın.</p>
+                </div>
+                <button type="button" id="btn-cancel-scan" class="btn btn-danger btn-sm" hidden>Taramayı Durdur</button>
+              </div>
+
+              <div class="progress-block">
+                <div class="progress-meta">
+                  <span id="console-progress-label">İlerleme: %0</span>
+                  <span id="console-counters" class="mono">0 / 0 IP · 0 Online · 0 Denetlendi</span>
+                </div>
+                <progress id="console-progress-bar" max="100" value="0" aria-label="Tarama ilerlemesi"></progress>
+              </div>
+
+              <div id="console-log-output" class="console-terminal" role="log" aria-live="polite" tabindex="0">
+                <div class="log-line is-info">[HAZIR] Tarama motoru beklemede.</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- GÖRÜNÜM 7: KİMLİK BİLGİSİ KASASI -->
+        <section id="view-credentials" class="view-section" hidden>
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>Şifrelenmiş Kimlik Profilleri (Credential Store)</h2>
+                <p class="panel-subtext">Tüm parolalar, SSH özel anahtarları ve SNMP community bilgileri veritabanında cryptography.fernet ile şifrelenir.</p>
+              </div>
+              <button type="button" id="btn-new-credential" class="btn btn-primary btn-sm">+ Kimlik Profili Ekle</button>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="creds-table-caption" class="table-wrapper">
+              <table id="credentials-table" class="data-table">
+                <caption id="creds-table-caption" class="visually-hidden">Kayıtlı Şifreli Tarama Kimlik Profilleri</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Profil Adı</th>
+                    <th scope="col">Protokol</th>
+                    <th scope="col">Kullanıcı / Domain</th>
+                    <th scope="col">IP Kapsamı (CIDR)</th>
+                    <th scope="col">Gizli Veri</th>
+                    <th scope="col">Öncelik</th>
+                    <th scope="col">İşlem</th>
+                  </tr>
+                </thead>
+                <tbody id="credentials-tbody">
+                  <tr>
+                    <td colspan="7" class="empty-cell">Kayıtlı kimlik profili bulunamadı.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL 1: YENİ TARAMA BAŞLAT -->
+  <dialog id="new-scan-dialog" closedby="any" aria-labelledby="new-scan-title">
+    <div class="dialog-header">
+      <h2 id="new-scan-title">Yeni Ağ Keşif ve Denetim Taraması</h2>
+      <button type="button" class="btn-icon-close" data-close-dialog="new-scan-dialog" aria-label="Pencereyi kapat">✕</button>
+    </div>
+    <form id="new-scan-form" class="dialog-form" novalidate>
+      <div class="form-field">
+        <label for="scan-name">Tarama Adı <span class="req" aria-hidden="true">*</span></label>
+        <span id="scan-name-hint" class="field-hint">Örnek: Merkez Ofis VLAN 20 Taraması</span>
+        <input type="text" id="scan-name" name="name" required minlength="2" maxlength="128" value="LAN Keşif Taraması" aria-describedby="scan-name-hint" data-error="scan-name-err" autofocus>
+        <span id="scan-name-err" class="error-msg">Lütfen en az 2 karakterlik bir tarama adı girin.</span>
+      </div>
+
+      <div class="form-field">
+        <label for="scan-cidr">Hedef IP veya CIDR Aralığı <span class="req" aria-hidden="true">*</span></label>
+        <span id="scan-cidr-hint" class="field-hint">Format: 192.168.1.0/24 veya çoklu VLAN/alt ağ için virgülle ayırın (Örn: 192.168.101.0/24, 192.168.1.0/24)</span>
+        <input
+          type="text"
+          id="scan-cidr"
+          name="target_cidr"
+          required
+          placeholder="192.168.1.0/24, 192.168.101.0/24"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          aria-describedby="scan-cidr-hint"
+          data-error="scan-cidr-err"
+        >
+        <span id="scan-cidr-err" class="error-msg">Geçerli bir IPv4 adresi veya virgülle ayrılmış CIDR aralıkları girin (örn. 192.168.1.0/24, 192.168.101.0/24).</span>
+        <div id="scan-subnet-suggestions" class="subnet-chips" aria-label="Algılanan yerel alt ağlar"></div>
+      </div>
+
+      <fieldset class="form-fieldset">
+        <legend>Keşif ve Denetim Seçenekleri</legend>
+        <div class="checkbox-grid">
+          <label class="checkbox-row"><input type="checkbox" name="fast_network_discovery"> ⚡ Hızlı Ağ Cihazı Keşfi (Gateway &amp; SNMP Sweep)</label>
+          <label class="checkbox-row"><input type="checkbox" name="enable_ping" checked> ICMP Ping Taraması</label>
+          <label class="checkbox-row"><input type="checkbox" name="enable_arp" checked> ARP MAC &amp; OUI Tespiti</label>
+          <label class="checkbox-row"><input type="checkbox" name="enable_port_scan" checked> TCP Port &amp; Banner Taraması</label>
+          <label class="checkbox-row"><input type="checkbox" name="enable_audit" checked> WinRM / WMI / SSH / SNMP Denetimi</label>
+        </div>
+      </fieldset>
+
+      <div class="form-field">
+        <span class="fieldset-label">Kullanılacak Kimlik Profilleri (Boş bırakılırsa IP kapsamına göre otomatik eşleşir)</span>
+        <div id="scan-credential-choices" class="cred-checklist">
+          <span class="field-hint">Kimlik profilleri yükleniyor...</span>
+        </div>
+      </div>
+
+      <div id="scan-form-api-error" class="api-error-banner" role="alert" hidden></div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="new-scan-dialog">İptal</button>
+        <button type="submit" id="btn-submit-scan" class="btn btn-primary">Taramayı Başlat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 2: KİMLİK PROFİLİ EKLE -->
+  <dialog id="credential-dialog" closedby="any" aria-labelledby="cred-dialog-title">
+    <div class="dialog-header">
+      <h2 id="cred-dialog-title">Yeni Şifreli Kimlik Profili</h2>
+      <button type="button" class="btn-icon-close" data-close-dialog="credential-dialog" aria-label="Pencereyi kapat">✕</button>
+    </div>
+    <form id="credential-form" class="dialog-form" novalidate>
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="cred-name">Profil Adı <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="cred-name" name="name" required minlength="2" maxlength="128" placeholder="Örn: Prod Domain Admin" autofocus data-error="cred-name-err">
+          <span id="cred-name-err" class="error-msg">En az 2 karakterlik profil adı gerekli.</span>
+        </div>
+
+        <div class="form-field">
+          <label for="cred-protocol">Protokol <span class="req" aria-hidden="true">*</span></label>
+          <select id="cred-protocol" name="protocol" required>
+            <option value="winrm">Windows WinRM + WMI/RPC Yedek</option>
+            <option value="wmi_rpc">Windows WMI / Impacket RPC</option>
+            <option value="ssh">Linux / macOS SSH (Paramiko)</option>
+            <option value="snmp_v2c">SNMP v2c (Community String)</option>
+            <option value="snmp_v3">SNMP v3 (USM Auth/Priv)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="cred-cidr">IP Kapsamı (CIDR - Opsiyonel)</label>
+          <span id="cred-cidr-hint" class="field-hint">Boş bırakılırsa tüm alt ağlarda kullanılır</span>
+          <input
+            type="text"
+            id="cred-cidr"
+            name="ip_scope_cidr"
+            pattern="^$|^(\d{1,3}\.){3}\d{1,3}(\/\d{1,2})?$"
+            placeholder="10.10.20.0/24"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-describedby="cred-cidr-hint"
+            data-error="cred-cidr-err"
+          >
+          <span id="cred-cidr-err" class="error-msg">Geçerli CIDR formatı girin (örn. 10.10.20.0/24).</span>
+        </div>
+
+        <div class="form-field">
+          <label for="cred-priority">Öncelik (Küçük sayı = Yüksek öncelik)</label>
+          <input type="number" id="cred-priority" name="priority" min="1" max="1000" value="100">
+        </div>
+      </div>
+
+      <div id="cred-auth-fields" class="form-stack">
+        <div class="form-row-2" id="cred-user-row">
+          <div class="form-field">
+            <label for="cred-username">Kullanıcı Adı</label>
+            <input type="text" id="cred-username" name="username" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="administrator / root">
+          </div>
+          <div class="form-field" id="cred-domain-group">
+            <label for="cred-domain">Windows Domain (Opsiyonel)</label>
+            <input type="text" id="cred-domain" name="domain" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="CORP">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="cred-secret" id="cred-secret-label">Parola</label>
+            <input type="password" id="cred-secret" name="secret" autocomplete="new-password" placeholder="Fernet ile şifrelenerek saklanır">
+          </div>
+          <div class="form-field">
+            <label for="cred-port">Port (Varsayılan otomatik)</label>
+            <input type="number" id="cred-port" name="port" min="1" max="65535" placeholder="5985 / 135 / 22 / 161">
+          </div>
+        </div>
+      </div>
+
+      <div id="cred-ssh-key-group" class="form-stack" hidden>
+        <div class="form-field">
+          <label for="cred-ssh-key">SSH Özel Anahtarı (PEM / OpenSSH - Opsiyonel)</label>
+          <textarea id="cred-ssh-key" name="ssh_private_key" rows="3" spellcheck="false" placeholder="-----BEGIN OPENSSH PRIVATE KEY-----"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="cred-ssh-passphrase">Anahtar Parolası (Passphrase)</label>
+          <input type="password" id="cred-ssh-passphrase" name="ssh_passphrase" autocomplete="new-password">
+        </div>
+      </div>
+
+      <div id="cred-snmpv3-group" class="form-stack" hidden>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="cred-v3-auth-proto">Auth Protokolü</label>
+            <select id="cred-v3-auth-proto" name="snmp_v3_auth_proto">
+              <option value="SHA">SHA-1</option>
+              <option value="SHA256">SHA-256</option>
+              <option value="MD5">MD5</option>
+              <option value="NONE">Yok (NoAuth)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cred-v3-auth-key">Auth Anahtarı</label>
+            <input type="password" id="cred-v3-auth-key" name="snmp_v3_auth_key" autocomplete="new-password">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="cred-v3-priv-proto">Şifreleme (Priv) Protokolü</label>
+            <select id="cred-v3-priv-proto" name="snmp_v3_priv_proto">
+              <option value="AES">AES-128</option>
+              <option value="AES256">AES-256</option>
+              <option value="DES">DES</option>
+              <option value="NONE">Yok (NoPriv)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cred-v3-priv-key">Priv Anahtarı</label>
+            <input type="password" id="cred-v3-priv-key" name="snmp_v3_priv_key" autocomplete="new-password">
+          </div>
+        </div>
+      </div>
+
+      <div id="cred-form-api-error" class="api-error-banner" role="alert" hidden></div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="credential-dialog">İptal</button>
+        <button type="submit" id="btn-submit-cred" class="btn btn-primary">Şifrele ve Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 3: VARLIK DETAY PENCERESİ -->
+  <dialog id="asset-detail-dialog" class="dialog-wide" closedby="any" aria-labelledby="asset-detail-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="asset-detail-title">Varlık Detayları</h2>
+        <p id="asset-detail-subtitle" class="panel-subtext mono"></p>
+      </div>
+      <button type="button" class="btn-icon-close" data-close-dialog="asset-detail-dialog" aria-label="Detay penceresini kapat">✕</button>
+    </div>
+    <div id="asset-detail-body" class="dialog-body">
+      <p class="empty-state">Yükleniyor...</p>
+    </div>
+  </dialog>
+
+  <!-- MODAL 4: GÖRÜNÜM VE SİSTEM AYARLARI -->
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-title">
+    <div class="dialog-header">
+      <h2 id="settings-title">Görünüm ve Taşınabilir Veritabanı Ayarları</h2>
+      <button type="button" class="btn-icon-close" data-close-dialog="settings-dialog" aria-label="Ayarları kapat">✕</button>
+    </div>
+    <div class="dialog-body">
+      <fieldset class="form-fieldset">
+        <legend>Renk Teması (Color Scheme)</legend>
+        <p class="field-hint">Varsayılan tasarım NOC koyu temasıdır; tercihinizi tarayıcınızda saklayabilirsiniz.</p>
+        <div class="theme-radio-group">
+          <label class="theme-option">
+            <input type="radio" name="theme-choice" value="dark">
+            <span>Koyu Tema (Dark)</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme-choice" value="light">
+            <span>Açık Tema (Light)</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme-choice" value="system">
+            <span id="system-theme-label">Sistem Varsayılanı</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <section class="sysinfo-box" aria-labelledby="portable-db-heading">
+        <div class="panel-header" style="margin-bottom: 0;">
+          <h3 id="portable-db-heading" style="margin:0; font-size:0.92rem;">Taşınabilir Veritabanı ve Veri Yönetimi</h3>
+          <span class="panel-badge" id="sys-portable-mode">Kontrol ediliyor...</span>
+        </div>
+        <p class="field-hint" style="margin:0;">
+          Programı farklı bir klasöre veya bilgisayara taşısanız bile tüm veriler aşağıdaki kendi veritabanı dosyasında saklanır.
+        </p>
+        <dl class="kv-list">
+          <dt>Çalışma Klasörü</dt><dd class="mono" id="sys-app-root">-</dd>
+          <dt>Veritabanı (SQLite)</dt><dd class="mono" id="sys-db-path">-</dd>
+          <dt>Boyut / Varlık</dt><dd class="mono" id="sys-db-stats">-</dd>
+        </dl>
+        <div class="settings-links">
+          <button type="button" id="btn-settings-import" class="btn btn-primary btn-sm">Veritabanına Veri Ekle</button>
+          <button type="button" id="btn-settings-db-backup" class="btn btn-secondary btn-sm">.db Yedeği İndir</button>
+          <button type="button" id="btn-settings-json-backup" class="btn btn-secondary btn-sm">JSON Yedek İndir</button>
+        </div>
+      </section>
+
+      <div class="settings-links">
+        <a href="/docs" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">FastAPI Swagger API Dokümantasyonu</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 5: VERİ İÇE AKTARMA -->
+  <dialog id="import-dialog" closedby="any" aria-labelledby="import-dialog-title">
+    <div class="dialog-header">
+      <h2 id="import-dialog-title">Veritabanına Veri İçe Aktar</h2>
+      <button type="button" class="btn-icon-close" data-close-dialog="import-dialog" aria-label="Pencereyi kapat">✕</button>
+    </div>
+    <form id="import-form" class="dialog-form" aria-labelledby="import-dialog-title" novalidate>
+      <div class="form-field">
+        <label for="import-file-input">Envanter Dosyası Seç (.xlsx, .csv, .json, .db)</label>
+        <span id="import-file-hint" class="field-hint">
+          NetPulse Excel/CSV/JSON dışa aktarımlarını, kendi varlık listenizi veya başka bir <code>itam.db</code> yedeğini seçtiğinizde veriler programın veritabanına eklenir/güncellenir.
+        </span>
+        <input
+          type="file"
+          id="import-file-input"
+          name="import_file"
+          class="file-input-control"
+          accept=".csv,.xlsx,.xlsm,.json,.db,.sqlite,.sqlite3"
+          aria-describedby="import-file-hint"
+        >
+      </div>
+
+      <fieldset class="form-fieldset">
+        <legend>Durum Bilgisi Belirtilmemişse Varsayılan Durum</legend>
+        <div class="theme-radio-group" style="margin-top:0.35rem;">
+          <label class="theme-option">
+            <input type="radio" name="default_status" value="online" checked>
+            <span>Çevrimiçi (Online)</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="default_status" value="offline">
+            <span>Çevrimdışı (Offline)</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <details class="import-details">
+        <summary>Veya CSV / JSON metni doğrudan yapıştırın</summary>
+        <div class="form-field">
+          <label for="import-paste-text">Metin İçeriği (Opsiyonel)</label>
+          <span id="import-paste-hint" class="field-hint">Örn. <code>ip_address;hostname;os_name</code> başlıklı CSV veya JSON listesi</span>
+          <textarea
+            id="import-paste-text"
+            name="content_text"
+            rows="4"
+            spellcheck="false"
+            aria-describedby="import-paste-hint"
+            placeholder="ip_address;hostname;mac_address;os_name&#10;192.168.1.50;MUHASEBE-01;D4:BE:D9:11:22:33;Windows 11 Pro"
+          ></textarea>
+        </div>
+      </details>
+
+      <div id="import-form-error" class="api-error-banner" role="alert" hidden></div>
+      <div id="import-form-success" class="api-success-banner" role="status" hidden></div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="import-dialog">Kapat</button>
+        <button type="submit" id="btn-submit-import" class="btn btn-primary">Veritabanına Ekle</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 6: ACTIVE DIRECTORY DOMAIN BAĞLA -->
+  <dialog id="ad-domain-dialog" closedby="any" aria-labelledby="ad-domain-dialog-title">
+    <div class="dialog-header">
+      <h2 id="ad-domain-dialog-title">Active Directory (LDAP) Domain Bağla</h2>
+      <button type="button" class="btn-icon-close" data-close-dialog="ad-domain-dialog" aria-label="Pencereyi kapat">✕</button>
+    </div>
+    <form id="ad-domain-form" class="dialog-form" novalidate>
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="ad-name">Bağlantı Adı <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="ad-name" name="name" required minlength="2" placeholder="Merkez Active Directory" data-error="ad-name-err">
+          <span id="ad-name-err" class="error-msg">Bağlantı adı en az 2 karakter olmalı.</span>
+        </div>
+        <div class="form-field">
+          <label for="ad-fqdn">Domain FQDN <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="ad-fqdn" name="domain_fqdn" required minlength="3" placeholder="corp.local" autocorrect="off" autocapitalize="none" spellcheck="false" data-error="ad-fqdn-err">
+          <span id="ad-fqdn-err" class="error-msg">Geçerli Domain FQDN girin (örn. corp.local).</span>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="ad-dc-host">Domain Controller IP / Host <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="ad-dc-host" name="dc_host" required minlength="2" placeholder="10.10.20.10" autocorrect="off" autocapitalize="none" spellcheck="false" data-error="ad-dc-err">
+          <span id="ad-dc-err" class="error-msg">DC IP adresi veya FQDN gerekli.</span>
+        </div>
+        <div class="form-field">
+          <label for="ad-port">LDAP Port</label>
+          <input type="number" id="ad-port" name="port" value="389" min="1" max="65535">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="ad-base-dn">Base DN <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="ad-base-dn" name="base_dn" required minlength="3" placeholder="DC=corp,DC=local" autocorrect="off" autocapitalize="none" spellcheck="false" data-error="ad-dn-err">
+        <span id="ad-dn-err" class="error-msg">Base DN gerekli (örn. DC=corp,DC=local).</span>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="ad-user">Bind Kullanıcı Adı <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="ad-user" name="bind_username" required placeholder="CORP\svc_ldap" autocorrect="off" autocapitalize="none" spellcheck="false" data-error="ad-user-err">
+          <span id="ad-user-err" class="error-msg">Bind kullanıcı adı gerekli.</span>
+        </div>
+        <div class="form-field">
+          <label for="ad-pass">Bind Parolası <span class="req" aria-hidden="true">*</span></label>
+          <input type="password" id="ad-pass" name="bind_password" required autocomplete="new-password" placeholder="Fernet ile şifrelenir" data-error="ad-pass-err">
+          <span id="ad-pass-err" class="error-msg">Bind parolası gerekli.</span>
+        </div>
+      </div>
+
+      <fieldset class="form-fieldset">
+        <legend>Senkronizasyon Seçenekleri</legend>
+        <div class="checkbox-grid">
+          <label class="checkbox-row"><input type="checkbox" name="use_ssl"> LDAPS (SSL/TLS) Kullan</label>
+          <label class="checkbox-row"><input type="checkbox" name="auto_enqueue_scans" checked> Aktif bilgisayarları scan_queue kuyruğuna ekle</label>
+        </div>
+      </fieldset>
+
+      <div id="ad-form-api-error" class="api-error-banner" role="alert" hidden></div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="ad-domain-dialog">İptal</button>
+        <button type="submit" id="btn-submit-ad-domain" class="btn btn-primary">Şifrele ve Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 7: YAZILIM LİSANSI EKLE -->
+  <dialog id="license-dialog" closedby="any" aria-labelledby="license-dialog-title">
+    <div class="dialog-header">
+      <h2 id="license-dialog-title">Yazılım Lisansı Tanımla</h2>
+      <button type="button" class="btn-icon-close" data-close-dialog="license-dialog" aria-label="Pencereyi kapat">✕</button>
+    </div>
+    <form id="license-form" class="dialog-form" novalidate>
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="lic-catalog">Katalogdan Yazılım Seç (Opsiyonel)</label>
+          <select id="lic-catalog" name="catalog_id">
+            <option value="">-- Desen ile eşleştir --</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="lic-match-mode">Eşleştirme Modu</label>
+          <select id="lic-match-mode" name="match_mode">
+            <option value="name_contains">İsim İçerir (Tüm Sürümler)</option>
+            <option value="catalog">Tam Katalog Kaydı</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="lic-pattern">Yazılım Adı / Desen <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="lic-pattern" name="software_name_pattern" required minlength="2" placeholder="Microsoft 365 Apps" data-error="lic-pat-err">
+          <span id="lic-pat-err" class="error-msg">Yazılım adı veya deseni gerekli.</span>
+        </div>
+        <div class="form-field">
+          <label for="lic-vendor">Üretici / Yayıncı</label>
+          <input type="text" id="lic-vendor" name="vendor" placeholder="Microsoft Corporation">
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="lic-type">Lisans Tipi</label>
+          <select id="lic-type" name="license_type">
+            <option value="Volume">Volume (Toplu Lisans)</option>
+            <option value="Subscription">Subscription (Abonelik)</option>
+            <option value="OEM">OEM</option>
+            <option value="Perpetual">Perpetual (Kalıcı)</option>
+            <option value="Freeware">Freeware</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="lic-seats">Satın Alınan Lisans Adedi <span class="req" aria-hidden="true">*</span></label>
+          <input type="number" id="lic-seats" name="purchased_seats" required min="1" value="10" data-error="lic-seats-err">
+          <span id="lic-seats-err" class="error-msg">En az 1 adet girmelisiniz.</span>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="lic-cost">Birim Maliyet (Koltuk Başı)</label>
+          <input type="number" id="lic-cost" name="cost_per_seat" min="0" step="0.01" placeholder="2500">
+        </div>
+        <div class="form-field">
+          <label for="lic-currency">Para Birimi</label>
+          <select id="lic-currency" name="currency">
+            <option value="TRY">TRY</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="lic-exp">Bitiş / Yenileme Tarihi (Opsiyonel)</label>
+          <input type="date" id="lic-exp" name="expiration_date">
+        </div>
+        <div class="form-field">
+          <label for="lic-key">Lisans Anahtarı (Fernet Şifreli)</label>
+          <input type="password" id="lic-key" name="license_key" autocomplete="new-password" placeholder="Opsiyonel">
+        </div>
+      </div>
+
+      <div id="lic-form-api-error" class="api-error-banner" role="alert" hidden></div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="license-dialog">İptal</button>
+        <button type="submit" id="btn-submit-license" class="btn btn-primary">Lisansı Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

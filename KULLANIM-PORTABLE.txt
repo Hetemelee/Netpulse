@@ -1,0 +1,20 @@
+NetPulse ITAM - Tasinabilir (Portable) Kurulumsuz Surum
+======================================================
+
+Kullanim (Python kurulumu gerektirmez):
+1. "NetPulse-ITAM-Baslat.bat" dosyasina cift tiklayin (konsol penceresiyle birlikte acar)
+   veya siyah pencere istemiyorsaniz "NetPulse-ITAM-ArkaPlan.bat" dosyasina tiklayin.
+2. Program otomatik olarak yerel web sunucusunu baslatir ve varsayilan tarayicinizda
+   http://localhost:8000 adresini acar (port doluysa otomatik bos porta gecer).
+3. Program calisirken ayni baslaticiya tekrar tiklarsaniz yeni bir tarayici sekmesi acar.
+4. Tum veriler (varliklar, sifreli kimlik profilleri, tarama gecmisi) bu klasordeki
+   "data\itam.db" ve "data\.fernet.key" dosyalarinda saklanir.
+5. "NetPulse-ITAM-Portable" klasorunun tamamini farkli bir dizine, USB diske ya da
+   baska bir Windows bilgisayara tasisaniz bile kaldiginiz yerden calismaya devam eder.
+6. Disaridan Excel (.xlsx), CSV, JSON veya baska bir .db dosyasi icindeki cihazlari
+   web arayuzundeki "Veri Ice Aktar" butonuyla dogrudan programin veritabanina
+   ekleyebilir veya guncelleyebilirsiniz.
+
+Istege Bagli Komut Satiri Parametreleri:
+  NetPulse-ITAM-Baslat.bat --port 8080         (Farkli bir port belirtmek icin)
+  NetPulse-ITAM-Baslat.bat --no-browser        (Tarayiciyi otomatik acmadan baslatmak icin)

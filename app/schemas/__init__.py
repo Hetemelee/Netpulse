@@ -1,0 +1,67 @@
+from app.schemas.active_directory import (
+    ADDomainCreate,
+    ADDomainOut,
+    ADDomainUpdate,
+    ADOrganizationalUnitOut,
+    ADSyncResultOut,
+    ScanQueueItemOut,
+)
+from app.schemas.asset import (
+    AssetDetailOut,
+    AssetImportIn,
+    AssetImportOut,
+    AssetSummaryOut,
+    AssetUpdateIn,
+    DashboardStatsOut,
+    DiscoveryAlertOut,
+    InstalledSoftwareOut,
+    NetworkInterfaceOut,
+    SystemInfoOut,
+)
+from app.schemas.credential import CredentialCreate, CredentialOut, CredentialUpdate
+from app.schemas.sam import (
+    ComplianceReportOut,
+    ComplianceViolationAssetOut,
+    SoftwareCatalogOut,
+    SoftwareClassificationIn,
+    SoftwareLicenseCreate,
+    SoftwareLicenseOut,
+    SoftwareLicenseUpdate,
+)
+from app.schemas.scan import ScanJobCreate, ScanJobOut, ScanLogOut, ScanOptions
+from app.schemas.snapshot import AssetChangeLogOut, AssetSnapshotOut
+
+__all__ = [
+    "AssetSummaryOut",
+    "AssetDetailOut",
+    "AssetUpdateIn",
+    "AssetImportIn",
+    "AssetImportOut",
+    "SystemInfoOut",
+    "NetworkInterfaceOut",
+    "InstalledSoftwareOut",
+    "DiscoveryAlertOut",
+    "DashboardStatsOut",
+    "CredentialCreate",
+    "CredentialUpdate",
+    "CredentialOut",
+    "ScanJobCreate",
+    "ScanJobOut",
+    "ScanLogOut",
+    "ScanOptions",
+    "ADDomainCreate",
+    "ADDomainUpdate",
+    "ADDomainOut",
+    "ADOrganizationalUnitOut",
+    "ADSyncResultOut",
+    "ScanQueueItemOut",
+    "AssetSnapshotOut",
+    "AssetChangeLogOut",
+    "SoftwareCatalogOut",
+    "SoftwareClassificationIn",
+    "SoftwareLicenseCreate",
+    "SoftwareLicenseUpdate",
+    "SoftwareLicenseOut",
+    "ComplianceViolationAssetOut",
+    "ComplianceReportOut",
+]
